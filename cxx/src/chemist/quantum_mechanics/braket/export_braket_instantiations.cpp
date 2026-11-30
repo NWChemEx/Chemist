@@ -114,9 +114,9 @@ void export_braket_instantiations(python_module_reference m) {
     detail_::export_braket_<AOs, v_ee_type, aos2>("_BraKet_ERI3", m);
     detail_::export_braket_<aos2, v_ee_type, aos2>("_BraKet_ERI4", m);
 
-    detail_::export_braket_<det_mos, Hamiltonian, det_mos>("_BraKet_ESCF_MOs",
-                                                           m);
-    detail_::export_braket_<det_cmos, Hamiltonian, det_cmos>(
+    detail_::export_braket_<det_mos, ElectronicHamiltonian, det_mos>(
+      "_BraKet_ESCF_MOs", m);
+    detail_::export_braket_<det_cmos, ElectronicHamiltonian, det_cmos>(
       "_BraKet_ESCF_CMOs", m);
 }
 
