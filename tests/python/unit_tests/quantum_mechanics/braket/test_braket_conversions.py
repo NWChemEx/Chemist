@@ -21,6 +21,7 @@ from chemist.qm_operator import (
     CoreHamiltonian,
     Coulomb,
     DensityCMOsElectron,
+    ElectronicHamiltonian,
     Exchange,
     ExchangeCorrelation,
     Fock,
@@ -102,7 +103,10 @@ class TestBraKetConversions(unittest.TestCase):
 
     def test_scf_energy(self):
         self._round_trip(
-            braket._BraKet_ESCF_CMOs, self.psi, Hamiltonian(), self.psi
+            braket._BraKet_ESCF_CMOs,
+            self.psi,
+            ElectronicHamiltonian(),
+            self.psi,
         )
 
     def test_widens_to_operator_base(self):
