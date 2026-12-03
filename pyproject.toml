@@ -24,7 +24,7 @@ requires = [
     "nwchemex-nwxcmake>=0.2.12",
     "nwchemex-utilities>=0.1.45",
     "nwchemex-parallelzone>=0.1.43",
-    "nwchemex-tensorwrapper>=0.0.107",
+    "nwchemex-tensorwrapper>=0.0.122",
 ]
 build-backend = "scikit_build_core.build"
 
@@ -42,7 +42,7 @@ dependencies = [
     "nwchemex-nwxcmake>=0.2.12",
     "nwchemex-utilities>=0.1.45",
     "nwchemex-parallelzone>=0.1.43",
-    "nwchemex-tensorwrapper>=0.0.107",
+    "nwchemex-tensorwrapper>=0.0.122",
 ]
 
 [project.optional-dependencies]
@@ -54,6 +54,7 @@ dev = ["pytest", "pre-commit", "numpy"]
 metadata.version.provider = "scikit_build_core.metadata.setuptools_scm"
 cmake.build-type = "Release"
 cmake.args = ["-DBUILD_PYBIND11_BINDINGS=ON", "-DBUILD_TESTING=OFF"]
+cmake.define.ENABLE_SIGMA = "ON"
 # All installed content comes from the CMake install; no pure-Python packages.
 wheel.packages = []
 # Ship only this project's own install rules ("chemist") plus third-party
