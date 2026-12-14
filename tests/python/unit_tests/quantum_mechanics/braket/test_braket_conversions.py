@@ -30,8 +30,9 @@ from chemist.qm_operator import (
     Kinetic,
     xc_functional,
 )
+from chemist.wavefunction import DeterminantSpace, OccupationString
 
-from ..test_qm import h2_aos, h2_determinant
+from ..test_qm import h2_aos, h2_determinant, h2_mos
 
 
 class TestBraKetConversions(unittest.TestCase):
@@ -100,6 +101,31 @@ class TestBraKetConversions(unittest.TestCase):
         self._round_trip(braket._BraKet_ERI2, self.aos, self.v_ee, self.aos)
         self._round_trip(braket._BraKet_ERI3, self.aos, self.v_ee, self.aos2)
         self._round_trip(braket._BraKet_ERI4, self.aos2, self.v_ee, self.aos2)
+
+    def test_mo_integrals(self):
+        mos = h2_mos()
+        mos2 = (mos, mos)
+        self._round_trip(braket._BraKet_MOERI4, mos2, self.v_ee, mos2)
+
+        # N.B. The operator comes back as the erased OperatorBase
+        erased = BraKet(mos, self.t_e, mos)
+        concrete = braket._BraKet_mos_op_base_mos(erased)
+        self.assertEqual(concrete.bra, mos)
+        self.assertTrue(concrete.op.are_equal(self.t_e))
+        self.assertEqual(concrete.ket, mos)
+
+    def test_ci_hamiltonian(self):
+        strings = [
+            OccupationString(2, [0], [0]),
+            OccupationString(2, [1], [1]),
+        ]
+        space = DeterminantSpace(h2_mos(), strings)
+        self._round_trip(
+            braket._BraKet_ci_hamiltonian,
+            space,
+            ElectronicHamiltonian(),
+            space,
+        )
 
     def test_scf_energy(self):
         self._round_trip(

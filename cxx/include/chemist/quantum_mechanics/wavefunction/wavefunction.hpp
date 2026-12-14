@@ -22,7 +22,9 @@
 #include <chemist/quantum_mechanics/wavefunction/aos.hpp>
 #include <chemist/quantum_mechanics/wavefunction/cmos.hpp>
 #include <chemist/quantum_mechanics/wavefunction/determinant.hpp>
+#include <chemist/quantum_mechanics/wavefunction/determinant_space.hpp>
 #include <chemist/quantum_mechanics/wavefunction/mos.hpp>
+#include <chemist/quantum_mechanics/wavefunction/occupation_string.hpp>
 #include <chemist/quantum_mechanics/wavefunction/transformed.hpp>
 #include <chemist/quantum_mechanics/wavefunction/vector_space.hpp>
 #include <chemist/quantum_mechanics/wavefunction/wavefunction_fwd.hpp>
