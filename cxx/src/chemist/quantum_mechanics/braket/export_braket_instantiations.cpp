@@ -77,6 +77,7 @@ void export_braket_instantiations(python_module_reference m) {
     using wavefunction::MOs;
 
     using aos2     = std::pair<AOs, AOs>;
+    using mos2     = std::pair<MOs, MOs>;
     using det_mos  = wavefunction::Determinant<MOs>;
     using det_cmos = wavefunction::Determinant<CMOs>;
 
@@ -113,6 +114,10 @@ void export_braket_instantiations(python_module_reference m) {
     detail_::export_braket_<AOs, v_ee_type, AOs>("_BraKet_ERI2", m);
     detail_::export_braket_<AOs, v_ee_type, aos2>("_BraKet_ERI3", m);
     detail_::export_braket_<aos2, v_ee_type, aos2>("_BraKet_ERI4", m);
+
+    detail_::export_braket_<MOs, op_base_type, MOs>("_BraKet_mos_op_base_mos",
+                                                    m);
+    detail_::export_braket_<mos2, v_ee_type, mos2>("_BraKet_MOERI4", m);
 
     detail_::export_braket_<det_mos, ElectronicHamiltonian, det_mos>(
       "_BraKet_ESCF_MOs", m);

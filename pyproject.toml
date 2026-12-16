@@ -24,7 +24,7 @@ requires = [
     "nwchemex-nwxcmake>=0.2.12",
     "nwchemex-utilities>=0.1.45",
     "nwchemex-parallelzone>=0.1.43",
-    "nwchemex-tensorwrapper>=0.0.122",
+    "nwchemex-tensorwrapper>=0.0.124",
 ]
 build-backend = "scikit_build_core.build"
 
@@ -42,7 +42,7 @@ dependencies = [
     "nwchemex-nwxcmake>=0.2.12",
     "nwchemex-utilities>=0.1.45",
     "nwchemex-parallelzone>=0.1.43",
-    "nwchemex-tensorwrapper>=0.0.122",
+    "nwchemex-tensorwrapper>=0.0.124",
 ]
 
 [project.optional-dependencies]
