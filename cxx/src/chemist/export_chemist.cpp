@@ -41,11 +41,6 @@ void export_chemist_enums(python_module_reference m) {
       .value("length", GaugeType::length)
       .value("velocity", GaugeType::velocity)
       .finalize();
-
-    python_enum_type<Spin>(m, "Spin", "enum.Enum")
-      .value("alpha", Spin::alpha)
-      .value("beta", Spin::beta)
-      .finalize();
 }
 
 PYBIND11_MODULE(chemist, m) {

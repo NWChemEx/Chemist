@@ -27,8 +27,6 @@ void export_mos(python_module_reference m);
 void export_cmos(python_module_reference m);
 void export_wavefunction_class(python_module_reference m);
 void export_determinant(python_module_reference m);
-void export_occupation_string(python_module_reference m);
-void export_determinant_space(python_module_reference m);
 
 inline void export_wavefunction(python_module_reference m) {
     auto m_wf = m.def_submodule("wavefunction");
@@ -42,8 +40,6 @@ inline void export_wavefunction(python_module_reference m) {
     export_cmos(m_wf);
     export_wavefunction_class(m_wf);
     export_determinant(m_wf);
-    export_occupation_string(m_wf);
-    export_determinant_space(m_wf);
 }
 
 } // namespace chemist::wavefunction

@@ -28,11 +28,9 @@ class AOs;
 class CMOs;
 template<typename OneParticleBasis>
 class Determinant;
-class DeterminantSpace;
 class MOs;
 template<typename FromSpaceType>
 class Natural;
-class OccupationString;
 template<typename FromSpaceType>
 class Transformed;
 class VectorSpace;

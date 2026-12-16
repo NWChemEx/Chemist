@@ -76,8 +76,6 @@ void export_braket_instantiations(python_module_reference m) {
     using wavefunction::CMOs;
     using wavefunction::MOs;
 
-    using wavefunction::DeterminantSpace;
-
     using aos2     = std::pair<AOs, AOs>;
     using mos2     = std::pair<MOs, MOs>;
     using det_mos  = wavefunction::Determinant<MOs>;
@@ -125,9 +123,6 @@ void export_braket_instantiations(python_module_reference m) {
       "_BraKet_ESCF_MOs", m);
     detail_::export_braket_<det_cmos, ElectronicHamiltonian, det_cmos>(
       "_BraKet_ESCF_CMOs", m);
-
-    detail_::export_braket_<DeterminantSpace, ElectronicHamiltonian,
-                            DeterminantSpace>("_BraKet_ci_hamiltonian", m);
 }
 
 } // namespace chemist::braket

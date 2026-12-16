@@ -309,16 +309,6 @@ also uniquely defined
    one-particle basis and thus it is far more important to be able to have
    terminology to distinguish among one-particle bases than many-particle bases.
 
-- ``OccupationString``. A determinant in the occupation number
-  representation, i.e., one string of occupation bits per spin. Unlike
-  ``Determinant`` it is not a ``Wavefunction``: it records which spin orbitals
-  are occupied, but not what the orbitals are.
-- ``DeterminantSpace``. The space spanned by an ordered set of
-  ``OccupationString`` objects, together with the ``MOs`` they are built from.
-  It is the many-electron basis of a configuration interaction (CI)
-  calculation, so that the CI Hamiltonian is the tensor representation of the
-  electronic Hamiltonian in a ``DeterminantSpace``.
-
 *******
 Summary
 *******
